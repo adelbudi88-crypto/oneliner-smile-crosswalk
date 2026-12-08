@@ -8,7 +8,9 @@ import os
 LINE = "The crosswalk timer said seven seconds, and the stranger beside you jogged anyway, just so you wouldn't have to cross alone."
 
 # The sealed gate allows 1-280 characters; fail loudly instead of
-# shipping an entry the judge can never see.
+# shipping an entry the judge can never see. The file holds the sentence
+# with no trailing newline: the gate counts characters, and the ranking
+# tie-break favours the smaller text, so no byte is wasted.
 assert 1 <= len(LINE) <= 280, "entry must be 1-280 characters"
 assert LINE.count(".") == 1, "entry must be a single sentence"
 assert "\n" not in LINE, "entry must be one line"
